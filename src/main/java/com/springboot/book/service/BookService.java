@@ -6,7 +6,6 @@ import com.springboot.book.exception.ResourceNotFoundException;
 import com.springboot.book.mapper.BookMapper;
 import com.springboot.book.model.Book;
 import com.springboot.book.repository.BookRepository;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +29,13 @@ public class BookService {
     public BookRespDto get(long id) {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Book Id Invalid"));
+
+        return BookMapper.convertEntityToDto(book);
+    }
+
+    public BookRespDto getByIsbn(String isbn) {
+        Book book = bookRepository.findByISBN(isbn)
+                .orElseThrow(() -> new ResourceNotFoundException("ISBN Invalid"));
 
         return BookMapper.convertEntityToDto(book);
     }

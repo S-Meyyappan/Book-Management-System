@@ -19,8 +19,13 @@ public class BookController {
         return bookService.add(bookReqDto);
     }
 
-    @GetMapping("/get/{id}")
+    @GetMapping("/get-by/{id}")
     public BookRespDto get (@PathVariable long id){
         return bookService.get(id);
+    }
+
+    @GetMapping("/get-by/isbn")
+    public BookRespDto getByIsbn (@RequestParam String Isbn){
+        return bookService.getByIsbn(Isbn);
     }
 }
