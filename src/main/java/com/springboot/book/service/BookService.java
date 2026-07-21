@@ -33,14 +33,14 @@ public class BookService {
     }
 
     public BookRespDto get(long id) {
-        Book book = bookRepository.findById(id)
+        Book book = bookRepository.fetchById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Book Id Invalid"));
 
         return BookMapper.convertEntityToDto(book);
     }
 
     public BookRespDto getByIsbn(String isbn) {
-        Book book = bookRepository.findByISBN(isbn)
+        Book book = bookRepository.fetchByISBN(isbn)
                 .orElseThrow(() -> new ResourceNotFoundException("ISBN Invalid"));
 
         return BookMapper.convertEntityToDto(book);
@@ -50,7 +50,7 @@ public class BookService {
         // Create pageable to pass on
         Pageable pageable = PageRequest.of(page, size);
         // Get Page<> from db call
-        Page<Book> pageContent= bookRepository.findAll(pageable);
+        Page<Book> pageContent= bookRepository.fetchAll(pageable);
         // Get list of books from Page<>
         List<Book> list = pageContent.getContent();
 
@@ -62,7 +62,7 @@ public class BookService {
     }
 
     public BookRespDto update(long id, @Valid BookReqDto dto) {
-        Book book = bookRepository.findById(id)
+        Book book = bookRepository.fetchById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Book Id Invalid"));
 
         // Don't modify ISBN
@@ -76,7 +76,7 @@ public class BookService {
     }
 
     public void delete(String isbn) {
-        Book book = bookRepository.findByISBN(isbn)
+        Book book = bookRepository.fetchByISBN(isbn)
                 .orElseThrow(() -> new ResourceNotFoundException("ISBN Invalid"));
 
         book.setActive(false);
