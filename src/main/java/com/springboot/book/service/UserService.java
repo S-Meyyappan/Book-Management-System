@@ -7,6 +7,8 @@ import com.springboot.book.model.User;
 import com.springboot.book.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -31,5 +33,11 @@ public class UserService {
         user = userRepository.save(user);
 
         return UserMapper.covertEntityToDto(user);
+    }
+
+    public User loadUserByUsername(String email) throws UsernameNotFoundException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Credentials Invalid"));
+        return user;
     }
 }
