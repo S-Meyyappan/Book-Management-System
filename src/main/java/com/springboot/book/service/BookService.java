@@ -7,7 +7,12 @@ import com.springboot.book.mapper.BookMapper;
 import com.springboot.book.model.Book;
 import com.springboot.book.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -38,5 +43,20 @@ public class BookService {
                 .orElseThrow(() -> new ResourceNotFoundException("ISBN Invalid"));
 
         return BookMapper.convertEntityToDto(book);
+    }
+
+    public List<BookRespDto> getAll(int page, int size) {
+        // Create pageable to pass on
+        Pageable pageable = PageRequest.of(page, size);
+        // Get Page<> from db call
+        Page<Book> pageContent= bookRepository.findAll(pageable);
+        // Get list of books from Page<>
+        List<Book> list = pageContent.getContent();
+
+        return list
+                .stream()
+                .map(BookMapper::convertEntityToDto)
+                .toList();
+
     }
 }

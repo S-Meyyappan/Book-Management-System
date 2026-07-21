@@ -7,6 +7,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/book")
 @RequiredArgsConstructor
@@ -27,5 +29,11 @@ public class BookController {
     @GetMapping("/get-by/isbn")
     public BookRespDto getByIsbn (@RequestParam String Isbn){
         return bookService.getByIsbn(Isbn);
+    }
+
+    @GetMapping("/get-all")
+    public List<BookRespDto> getAll (@RequestParam(required = false, defaultValue = "0") int page,
+                                     @RequestParam(required = false, defaultValue = "25") int size){
+        return bookService.getAll(page, size);
     }
 }
