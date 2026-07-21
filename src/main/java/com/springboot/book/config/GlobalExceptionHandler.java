@@ -3,6 +3,7 @@ package com.springboot.book.config;
 import com.springboot.book.dto.response.ErrorRespDto;
 import com.springboot.book.exception.ResourceNotFoundException;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -36,6 +37,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorRespDto> handleResourceNotFoundException(ResourceNotFoundException e){
+        return ResponseEntity
+                .badRequest()
+                .body(
+                        new ErrorRespDto(e.getMessage())
+                );
+
+    }
+
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ResponseEntity<ErrorRespDto> handleUsernameNotFoundException(UsernameNotFoundException e){
         return ResponseEntity
                 .badRequest()
                 .body(
