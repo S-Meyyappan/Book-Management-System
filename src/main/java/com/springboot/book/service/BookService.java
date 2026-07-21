@@ -6,6 +6,7 @@ import com.springboot.book.exception.ResourceNotFoundException;
 import com.springboot.book.mapper.BookMapper;
 import com.springboot.book.model.Book;
 import com.springboot.book.repository.BookRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -58,5 +59,19 @@ public class BookService {
                 .map(BookMapper::convertEntityToDto)
                 .toList();
 
+    }
+
+    public BookRespDto update(long id, @Valid BookReqDto dto) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book Id Invalid"));
+
+        // Don't modify ISBN
+        book.setTitle(dto.title());
+        book.setAuthor(dto.author());
+        book.setPublicationYear(dto.publicationYear());
+        // Save the book
+        book = bookRepository.save(book);
+
+        return BookMapper.convertEntityToDto(book);
     }
 }

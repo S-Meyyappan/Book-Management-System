@@ -36,4 +36,10 @@ public class BookController {
                                      @RequestParam(required = false, defaultValue = "25") int size){
         return bookService.getAll(page, size);
     }
+
+    @PutMapping("/update/{id}")
+    public BookRespDto add (@PathVariable long id,
+                            @Valid @RequestBody BookReqDto bookReqDto){
+        return bookService.update(id, bookReqDto);
+    }
 }
