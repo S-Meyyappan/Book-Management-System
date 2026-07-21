@@ -74,4 +74,13 @@ public class BookService {
 
         return BookMapper.convertEntityToDto(book);
     }
+
+    public void delete(String isbn) {
+        Book book = bookRepository.findByISBN(isbn)
+                .orElseThrow(() -> new ResourceNotFoundException("ISBN Invalid"));
+
+        book.setActive(false);
+
+        bookRepository.save(book);
+    }
 }

@@ -27,8 +27,8 @@ public class BookController {
     }
 
     @GetMapping("/get-by/isbn")
-    public BookRespDto getByIsbn (@RequestParam String Isbn){
-        return bookService.getByIsbn(Isbn);
+    public BookRespDto getByIsbn (@RequestParam String isbn){
+        return bookService.getByIsbn(isbn);
     }
 
     @GetMapping("/get-all")
@@ -41,5 +41,10 @@ public class BookController {
     public BookRespDto add (@PathVariable long id,
                             @Valid @RequestBody BookReqDto bookReqDto){
         return bookService.update(id, bookReqDto);
+    }
+
+    @DeleteMapping("/delete-by-isbn")
+    public void delete(@RequestParam String isbn){
+        bookService.delete(isbn);
     }
 }
