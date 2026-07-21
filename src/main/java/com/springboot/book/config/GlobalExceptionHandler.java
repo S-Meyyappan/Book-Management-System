@@ -1,5 +1,7 @@
 package com.springboot.book.config;
 
+import com.springboot.book.dto.response.ErrorRespDto;
+import com.springboot.book.exception.ResourceNotFoundException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
@@ -30,5 +32,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .badRequest()
                 .body(map);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorRespDto> handleResourceNotFoundException(ResourceNotFoundException e){
+        return ResponseEntity
+                .badRequest()
+                .body(
+                        new ErrorRespDto(e.getMessage())
+                );
+
     }
 }

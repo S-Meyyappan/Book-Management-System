@@ -2,6 +2,7 @@ package com.springboot.book.service;
 
 import com.springboot.book.dto.request.BookReqDto;
 import com.springboot.book.dto.response.BookRespDto;
+import com.springboot.book.exception.ResourceNotFoundException;
 import com.springboot.book.mapper.BookMapper;
 import com.springboot.book.model.Book;
 import com.springboot.book.repository.BookRepository;
@@ -23,6 +24,13 @@ public class BookService {
         // add book
         book = bookRepository.save(book);
         // return dto of book
+        return BookMapper.convertEntityToDto(book);
+    }
+
+    public BookRespDto get(long id) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book Id Invalid"));
+
         return BookMapper.convertEntityToDto(book);
     }
 }

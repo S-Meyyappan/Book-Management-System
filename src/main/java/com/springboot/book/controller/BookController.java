@@ -5,10 +5,7 @@ import com.springboot.book.dto.response.BookRespDto;
 import com.springboot.book.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/book")
@@ -20,5 +17,10 @@ public class BookController {
     @PostMapping("/add")
     public BookRespDto add (@Valid @RequestBody BookReqDto bookReqDto){
         return bookService.add(bookReqDto);
+    }
+
+    @GetMapping("/get/{id}")
+    public BookRespDto get (@PathVariable long id){
+        return bookService.get(id);
     }
 }
